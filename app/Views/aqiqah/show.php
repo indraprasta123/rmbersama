@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>Show Paket Aqiqah</title>
+</head>
+<?= $this->extend('layouts/main') ?>
+
+<?= $this->section('content') ?>
+
+<body
+    class="vertical-layout page-header-light vertical-menu-collapsible vertical-gradient-menu preload-transitions 2-columns   "
+    data-open="click" data-menu="vertical-gradient-menu" data-col="2-columns">>
+    <aside
+        class="sidenav-main nav-expanded nav-lock nav-collapsible sidenav-dark gradient-45deg-deep-purple-blue sidenav-gradient sidenav-active-rounded">
+        <div class="brand-sidebar">
+            <h1 class="logo-wrapper"><a class="brand-logo darken-1" href="index.html"><img class="hide-on-med-and-down "
+                        src="<?= base_url('RM-Bersama/public/images/logo/bersama.png') ?>"
+                        style="width: 30px; height: 30px;" alt="Bersama logo" /><img
+                        class="show-on-medium-and-down hide-on-med-and-up"
+                        src="<?= base_url('boostrap/assets/app-assets/images/logo/materialize-logo-color.png') ?>"
+                        alt="materialize logo" /><span style="position: relative; bottom: 8px;"
+                        class="logo-text hide-on-med-and-down">Bersama</span></a><a class="navbar-toggler" href="#"><i
+                        class="material-icons">radio_button_checked</i></a></h1>
+        </div>
+        <ul class="sidenav sidenav-collapsible leftside-navigation collapsible sidenav-fixed menu-shadow" id="slide-out"
+            data-menu="menu-navigation" data-collapsible="menu-accordion">
+            <li><a href="<?= base_url('admin/dashboard') ?>">
+                    <span>Dashboard</span></a>
+            </li>
+            <li class="active bold"><a class="collapsible-header waves-effect waves-cyan " href="JavaScript:void(0)"><i
+                        class="material-icons">content_paste</i><span class="menu-title"
+                        data-i18n="Pages">Pages</span></a>
+                <div class="collapsible-body">
+                    <ul class="collapsible collapsible-sub" data-collapsible="accordion">
+                        <li><a href="<?= base_url('admin/data_customer') ?>"><i
+                                    class="material-icons">radio_button_unchecked</i><span data-i18n="Contact">Data
+                                    Customer</span></a>
+                        </li>
+                        <li class="active"><a class="active" href=""><i
+                                    class="material-icons">radio_button_unchecked</i><span data-i18n="Blog">Data Daftar
+                                    Menu</span></a>
+                        </li>
+                        <li><a href="<?= base_url('admin/data_pesanan') ?>"><i
+                                    class="material-icons">radio_button_unchecked</i><span data-i18n="Search">Data
+                                    Pesanan</span></a>
+                        </li>
+                        <li><a href="<?= base_url('admin/data_transaksi') ?>"><i
+                                    class="material-icons">radio_button_unchecked</i><span data-i18n="Knowledge">Data
+                                    Transaksi</span></a>
+                        </li>
+                        <li><a href="<?= base_url('admin/dataStok') ?>"><i
+                                    class="material-icons">radio_button_unchecked</i><span data-i18n="Knowledge">Data
+                                    Stok</span></a>
+                        </li>
+                    </ul>
+                </div>
+            </li>
+            <li class="bold"><a class="collapsible-header waves-effect waves-cyan " href="JavaScript:void(0)"><i
+                        class="material-icons">content_paste</i><span class="menu-title" data-i18n="Pages">Laporan
+                        Rekap</span></a>
+                <div class="collapsible-body">
+                    <ul class="collapsible collapsible-sub" data-collapsible="accordion">
+                        <li><a href="<?= base_url('/laporan/penjualan/harian') ?>"><i
+                                    class="material-icons">radio_button_unchecked</i><span data-i18n="Contact">Rekap
+                                    Harian</span></a>
+                        </li>
+                        <li><a href="<?= base_url('/laporan/penjualan/bulanan') ?>"><i
+                                    class="material-icons">radio_button_unchecked</i><span data-i18n="Blog">Rekap
+                                    Bulanan</span></a>
+                        </li>
+                        <li><a href="<?= base_url('/laporan/penjualan/tahunan') ?>"><i
+                                    class="material-icons">radio_button_unchecked</i><span data-i18n="Search">Rekap
+                                    Tahunan</span></a>
+                        </li>
+                        <li><a href="<?= base_url('/admin/laporan-penjualan') ?>"><i
+                                    class="material-icons">radio_button_unchecked</i><span data-i18n="Search">Laporan
+                                    Penjualan</span></a>
+                        </li>
+                        <li><a href="<?= base_url('/admin/laporan-stok') ?>"><i
+                                    class="material-icons">radio_button_unchecked</i><span data-i18n="Search">Laporan
+                                    Stok</span></a>
+                        </li>
+                    </ul>
+                </div>
+            </li>
+            <li><a href="<?= base_url('/logout') ?>"><i style="color: white;" class="material-icons">keyboard_tab</i>
+                    Logout</a></li>
+        </ul>
+        <div class="navigation-background"></div><a
+            class="sidenav-trigger btn-sidenav-toggle btn-floating btn-medium waves-effect waves-light hide-on-large-only"
+            href="#" data-target="slide-out"><i class="material-icons">menu</i></a>
+    </aside>
+    <div class="main">
+        <div class="row">
+            <div id="modal1" class="modal open" tabindex="0"
+                style="z-index: 1003; display: block; opacity: 1; top: 10%; transform: scaleX(1) scaleY(1);">
+                <div class="modal-content pt-2">
+                    <div class="row" id="product-one">
+                        <div class="col s12">
+                            <a href="<?= base_url('/aqiqah') ?>" class="modal-close right"><i
+                                    class="material-icons">close</i></a>
+                        </div>
+                        <div class="col m6 s12">
+                            <img src="<?= site_url(); ?>uploads/<?= $aqiqah->foto_aqiqah; ?>" class="responsive-img"
+                                alt="">
+                        </div>
+                        <div class="col m6 s12">
+                            <p>Nama Menu</p>
+                            <h5><?= $aqiqah->nama_aqiqah; ?></h5>
+                            <hr class="mb-5">
+                            <p style="color: black;" class="vertical-align-top mr-4">
+                                <?= $aqiqah->desc_aqiqah; ?>
+                            </p>
+                            <h5 style="color: #ff4081;">RP <?= $aqiqah->harga_aqiqah; ?></h5>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <?= $this->endSection() ?>
+</body>
+
+</html>
